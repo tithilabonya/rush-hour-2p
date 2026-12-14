@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS boards (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    rows INT NOT NULL,
+    cols INT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS board_exits (
+    board_id INT NOT NULL,
+    owner VARCHAR(20) NOT NULL,
+    row_idx INT NOT NULL,
+    col_idx INT NOT NULL,
+    side VARCHAR(10) NOT NULL,
+    FOREIGN KEY (board_id) REFERENCES boards(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS board_vehicles (
+    board_id INT NOT NULL,
+    vehicle_id VARCHAR(10) NOT NULL,
+    type VARCHAR(20) NOT NULL,
+    orientation VARCHAR(15) NOT NULL,
+    length INT NOT NULL,
+    head_row INT NOT NULL,
+    head_col INT NOT NULL,
+    FOREIGN KEY (board_id) REFERENCES boards(id) ON DELETE CASCADE
+);
